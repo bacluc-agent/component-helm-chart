@@ -98,3 +98,30 @@ The values passed to the helm chart.
 helm_values:
   foo: bar
 ----
+
+== `additionalManifests`
+
+[horizontal]
+type:: dict
+default:: `{}`
+
+Additional manifests to render alongside the helm chart, keyed by resource name.
+Each key becomes an output file named `<key>.yaml` and each value is a plain YAML
+manifest object, not a Helm template string.
+Keys must not collide with `00_namespace`.
+
+
+== Example
+
+[source,yaml]
+----
+additionalManifests:
+  test-configmap:
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: test-additional-manifest
+      namespace: syn-with-values
+    data:
+      key: value
+----

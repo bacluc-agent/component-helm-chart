@@ -6,3 +6,12 @@ parameters:
         key: value
     createNamespace: false
     namespace: test-with-values
+    additionalManifests:
+      test-configmap:
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: test-additional-manifest
+          namespace: syn-with-values
+        data:
+          key: value

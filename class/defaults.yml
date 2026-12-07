@@ -15,3 +15,4 @@ parameters:
         version: "0.0.1"
         source: oci://ghcr.io/appuio/test-helm-chart/test-helm-chart
     helm_values: {}
+    additionalManifests: {}
